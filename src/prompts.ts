@@ -1,7 +1,7 @@
 /**
  * Prompt template validate_course_material (design section 9): the workflow the model
  * follows. It is a prompt, not a tool, because the steps need the model's judgment;
- * every MCP client can offer it (in Claude Code: /course-standards:validate_course_material).
+ * every MCP client can offer it (in Claude Code: /mcp__course-standards__validate_course_material).
  */
 import { completable, type McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';

@@ -72,7 +72,7 @@ claude mcp add --transport stdio --scope local course-standards -- node /absolut
 Then, in an interactive session:
 
 ```text
-/course-standards:validate_course_material ADB adb-facilitation-plan-de.md facilitation_plan de
+/mcp__course-standards__validate_course_material ADB adb-facilitation-plan-de.md facilitation_plan de
 ```
 
 or simply ask: "Check `adb-facilitation-plan-de.md` against the objectives of course ADB."

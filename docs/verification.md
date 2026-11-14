@@ -53,6 +53,8 @@ Term findings: "Development Team" (line 40) and "Produktverantwortliche" (line 6
 
 **Finding:** in print mode (`claude -p "/course-standards:validate_course_material …"`) the MCP prompt was not available as a slash command; the model rebuilt the workflow from the tools but reported in English. The run above passes the template text that `prompts/get` returns. Interactive Claude Code lists MCP prompts as `/server:prompt`; check this before a demo.
 
+**Correction, 14 November 2026:** the command name was wrong. Claude Code (2.1.323) lists MCP prompts as `/mcp__<server>__<prompt>`. With `/mcp__course-standards__validate_course_material …` the prompt is listed under the slash commands in print mode too, and the model starts with step 1 of the template.
+
 ## 4. Real material (local only)
 
 One real German facilitator guide (two days, 20 blocks) of an advanced Scrum Master course, checked with a catalog derived locally from the guide's own objective cross-check: ids and domains only, because the official objective texts and Bloom levels in this numbering were not available locally. Guide, catalog and protocols stay outside this repository.

@@ -439,7 +439,7 @@ The rubric is generated from `data/rubric/bloom.yaml`, the same file the extract
 - `document_type`
 - `language`
 
-In Claude Code it appears as `/course-standards:validate_course_material`. The template tells the model to:
+In Claude Code it appears as `/mcp__course-standards__validate_course_material` (Claude Code names MCP prompts `/mcp__<server>__<prompt>`). The template tells the model to:
 
 1. call `list_learning_objectives` for the course;
 2. read `rubric://bloom`;
