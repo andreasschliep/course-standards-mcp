@@ -17,6 +17,12 @@ declare module 'learning-objective-lint' {
     text: string;
     moduleId: string;
     moduleTitle: string;
+    /** Optional task format: what participants do, on what material, judged against what. */
+    task?: string;
+    given?: string;
+    criteria?: string | string[];
+    /** Deliberate exceptions (lint_ignore in YAML), each with a reason. */
+    lintIgnore?: Array<{ rule: string; reason: string }>;
   }
 
   export interface ObjectivesDoc {
@@ -44,12 +50,18 @@ declare module 'learning-objective-lint' {
 
   export interface LintRuleResult {
     ruleId: string;
-    status: 'pass' | 'warn' | 'fail';
+    status: 'pass' | 'warn' | 'fail' | 'waived';
     message?: string;
     evidence?: string;
+    originalStatus?: 'warn' | 'fail';
+    waiverReason?: string;
   }
 
-  export function lintObjective(lo: { id: string; level: string | null; text: string }): {
+  export function lintObjective(
+    lo: Pick<Objective, 'id' | 'text' | 'task' | 'given' | 'criteria' | 'lintIgnore'> & {
+      level: string | null;
+    },
+  ): {
     lo: unknown;
     results: LintRuleResult[];
     worstStatus: 'pass' | 'warn' | 'fail';

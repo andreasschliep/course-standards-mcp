@@ -72,6 +72,8 @@ export const listOutput = z.object({
         findings: z.array(
           z.object({ rule: z.string(), status: z.enum(['warn', 'fail']), message: z.string() }),
         ),
+        /** Deliberate exceptions recorded in the catalog (lint_ignore), not counted. */
+        waived: z.array(z.object({ rule: z.string(), reason: z.string() })).optional(),
       }),
     )
     .optional(),
