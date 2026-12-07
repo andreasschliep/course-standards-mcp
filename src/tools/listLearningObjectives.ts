@@ -74,17 +74,22 @@ export function listLearningObjectives(args: ListArgs, deps: ServerDeps): CallTo
   };
   if (args.include_lint) {
     data.lint = objectives.map((o) => {
-      const result = lintObjective({ id: o.id, level: o.level, text: o.text });
+      // The whole objective goes to the linter: given/criteria and lint_ignore waivers count.
+      const result = lintObjective(o);
+      const waived = result.results.filter((r) => r.status === 'waived');
       return {
         id: o.id,
-        worst_status: result.worstStatus,
+        worst_status: result.worstStatus as 'pass' | 'warn' | 'fail',
         findings: result.results
-          .filter((r) => r.status !== 'pass')
+          .filter((r) => r.status === 'warn' || r.status === 'fail')
           .map((r) => ({
             rule: r.ruleId,
             status: r.status as 'warn' | 'fail',
             message: r.message ?? '',
           })),
+        ...(waived.length
+          ? { waived: waived.map((r) => ({ rule: r.ruleId, reason: r.waiverReason ?? '' })) }
+          : {}),
       };
     });
   }

@@ -380,7 +380,7 @@ export function checkAlignment(req: AlignmentRequest): AlignmentOutput {
         message: `Target is ${target}, but the only evidence is ${[...new Set(typedLinks.flatMap((l) => l.activity.types))].join(', ')}: participants receive, they do not perform.`,
       });
     }
-    const lint = lintObjective({ id: lo.id, level: lo.level, text: lo.text });
+    const lint = lintObjective(lo);
     if (lint.worstStatus === 'fail') {
       const rules = lint.results.filter((r) => r.status === 'fail').map((r) => r.ruleId);
       findings.push({

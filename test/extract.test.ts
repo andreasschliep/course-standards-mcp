@@ -96,6 +96,25 @@ test('activity types: compounds, ASCII umlauts, phrases and breaks', () => {
   assert.equal(classify('Ein Agent liefert Code', r).types.length, 0);
 });
 
+test('activity types: judging, defending and coaching triads (AO-AT v0.2 check)', () => {
+  const r = rubric();
+  assert.equal(
+    classify('Rate each item against the given criteria and defend the decisions', r).ceiling,
+    'Evaluate',
+  );
+  assert.equal(
+    classify('Judge the proposal in writing, then defend it in a plenary debate', r).ceiling,
+    'Evaluate',
+  );
+  assert.equal(
+    classify('Judge the proposal in writing, then defend it in a plenary debate', r).passive,
+    false,
+  );
+  assert.equal(classify('Plenary discussion of the results', r).passive, true);
+  assert.equal(classify('Coaching triads: coach, coachee, observer', r).ceiling, 'Apply');
+  assert.equal(classify('Why human judgement matters', r).types.length, 0);
+});
+
 // --------------------------------------------------------------------------- Markdown
 
 test('plan: a section that cites objectives is one activity, including its sub-sections', () => {

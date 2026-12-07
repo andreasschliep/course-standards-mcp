@@ -40,6 +40,8 @@ modules:
       - id: ADB-4
         level: Analyse
         text: Distinguish tasks suited for an agent from tasks that need a human decision, giving one reason each.
+        # "Distinguish" is Understand or Analyse; Analyse holds because participants work on unsorted material.
+        given: Eight unsorted tasks from a team backlog, some with hidden risks
         keywords:
           de: [Aufgabenkarten, Entscheidung, unterscheiden]
       - id: ADB-5
